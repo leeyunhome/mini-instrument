@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>포켓 미니 악기 🎸</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --accent: #38bdf8;
+        --pad-kick: #ef4444;
+        --pad-snare: #10b981;
+        --pad-hihat: #f59e0b;
+        --pad-bell: #8b5cf6;
+      }
+      body, html {
+        margin: 0; padding: 0; width: 100%; height: 100%;
+        background-color: var(--bg); color: white;
+        font-family: 'Pretendard', sans-serif;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        overflow: hidden; touch-action: none;
+      }
+      h1 { margin-bottom: 2rem; font-size: 1.5rem; letter-spacing: -0.05em; }
+      
+      .container {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+        width: 90%; max-width: 400px;
+      }
+      
+      .pad {
+        aspect-ratio: 1; border-radius: 1.5rem;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-weight: bold; font-size: 1.2rem;
+        box-shadow: 0 8px 0 rgba(0,0,0,0.3);
+        transition: transform 0.05s, box-shadow 0.05s;
+        user-select: none; cursor: pointer;
+      }
+      .pad:active { transform: translateY(4px); box-shadow: 0 4px 0 rgba(0,0,0,0.3); }
+      .pad span { font-size: 2.5rem; margin-bottom: 0.5rem; }
+      
+      #pad-kick { background: var(--pad-kick); }
+      #pad-snare { background: var(--pad-snare); }
+      #pad-hihat { background: var(--pad-hihat); }
+      #pad-bell { background: var(--pad-bell); }
+
+      #start-screen {
+        position: fixed; inset: 0; background: rgba(15, 23, 42, 0.98);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        z-index: 1000; text-align: center; padding: 2rem;
+      }
+      #btn-start, #btn-perm {
+        background: var(--accent); color: var(--bg);
+        border: none; padding: 1rem 2rem; border-radius: 9999px;
+        font-size: 1.1rem; font-weight: bold; cursor: pointer;
+        margin-top: 1rem; box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+        width: 100%; max-width: 250px;
+      }
+      #btn-perm { background: #10b981; color: white; display: none; }
+      
+      .status { margin-top: 2rem; font-size: 0.875rem; opacity: 0.6; }
+      #shaker-hint { margin-top: 1rem; color: var(--accent); font-weight: bold; }
+    </style>
+    <script type="module" crossorigin src="/mini-instrument/assets/index-DmAVwtxd.js"></script>
+  </head>
+  <body>
+    <div id="start-screen">
+      <h2>🎸 포켓 미니 악기</h2>
+      <p>화면의 패드를 누르거나<br/>폰을 흔들어 연주해 보세요!</p>
+      <button id="btn-start">연주 시작하기</button>
+      <button id="btn-perm">센서 권한 허용하기</button>
+      <p class="status">센서 반응이 없으면 위 버튼을 눌러주세요.</p>
+    </div>
+
+    <h1>MINI POCKET BAND 🥁</h1>
+    
+    <div class="container">
+      <div class="pad" id="pad-kick"><span>🥁</span>KICK</div>
+      <div class="pad" id="pad-snare"><span>💥</span>SNARE</div>
+      <div class="pad" id="pad-hihat"><span>✨</span>HI-HAT</div>
+      <div class="pad" id="pad-bell"><span>🔔</span>BELL</div>
+    </div>
+
+    <div id="shaker-hint">📱 폰을 흔들면 쉐이커 소리가 나요!</div>
+    <div class="status" id="debug">Ready to Jam</div>
+
+  </body>
+</html>
