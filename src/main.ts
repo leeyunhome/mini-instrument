@@ -13,7 +13,6 @@ const snare = new Tone.NoiseSynth({
 }).toDestination();
 
 const hihat = new Tone.MetalSynth({
-    frequency: 200,
     envelope: { attack: 0.001, decay: 0.1, release: 0.01 },
     harmonicity: 5.1,
     modulationIndex: 32,
@@ -41,10 +40,10 @@ const setupPads = () => {
         kick.triggerAttackRelease("C1", "8n");
     });
     document.getElementById('pad-snare')?.addEventListener('pointerdown', () => {
-        snare.triggerAttackRelease("16n");
+        snare.triggerAttackRelease("16n", Tone.now());
     });
     document.getElementById('pad-hihat')?.addEventListener('pointerdown', () => {
-        hihat.triggerAttackRelease("32n");
+        hihat.triggerAttackRelease("32n", Tone.now());
     });
     document.getElementById('pad-bell')?.addEventListener('pointerdown', () => {
         bell.triggerAttackRelease("C6", "16n");
@@ -70,7 +69,7 @@ const handleMotion = (event: DeviceMotionEvent) => {
     if (debug) debug.innerText = `X: ${x.toFixed(1)}, Y: ${y.toFixed(1)}, Z: ${z.toFixed(1)}`;
 
     if (delta > SHAKE_THRESHOLD) {
-        shaker.triggerAttackRelease("32n");
+        shaker.triggerAttackRelease("32n", Tone.now());
         if (debug) debug.style.color = "#38bdf8";
         setTimeout(() => { if (debug) debug.style.color = "white"; }, 100);
     }
